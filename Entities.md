@@ -55,7 +55,7 @@ Luckily, `Message` knows the id of its parent channel and it can be sure that th
 
 ```kotlin
 kord.on<MessageCreatEvent> {
-    if(message.content= "!ping") return@on
+    if(message.content == "!ping") return@on
 
     //get the behavior of a channel for free, happy!
     message.channel.createMessage("pong!")
