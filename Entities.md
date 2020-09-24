@@ -32,7 +32,7 @@ A frequent example would be the `MessageChannelBehavior`, which provides the act
 Imagine you're listening to a `!ping` message:
 ```kotlin
 kord.on<MessageCreatEvent> {
-    if(message.content= "!ping") return@on
+    if(message.content == "!ping") return@on
 
     TODO("respond")
 }
@@ -41,7 +41,7 @@ You want to respond with `pong`, but you can only create messages from a `Messag
 
 ```kotlin
 kord.on<MessageCreatEvent> {
-    if(message.content= "!ping") return@on
+    if(message.content == "!ping") return@on
 
     //get a channel just to create a message, sad!
     message.getChannel().createMessage("pong!") 
