@@ -9,7 +9,7 @@ Conceptually, an `Entity` consists of a state and behavior.
 
 Most entities you'll encounter will have a `data` property (you can find the implementations under `com.gitlab.kordlib.core.cache.data`), which represents the state of the entity at the time of creation. This data is **immutable** and **read-only**, so it's best to think of them as a 'snapshot' of the actual entity. Being immutable, your entity will eventually become outdated and stop reflecting reality. As such, it's not advised to keep a reference to entities for a long time.
 
-You can find out more about how this data is provided to you in [Caching](Caching.md).
+You can find out more about how this data is provided to you in [Caching](Caching).
 
 ## Behavior
 
