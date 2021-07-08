@@ -65,7 +65,7 @@ suspend fun main() {
 ```
 
 Kord allows you to listen to 
-[events](https://github.com/kordlib/kord/tree/master/core/src/main/kotlin/com/gitlab/kordlib/core/event) either through the `events` property, or the `on` extension function.
+[events](https://github.com/kordlib/kord/tree/master/core/src/main/kotlin/event) either through the `events` property, or the `on` extension function.
 
 Since our requirements are pretty simple, we'll use the latter. We'll want to listen to a newly created message, aka `MessageCreateEvent`:
 
