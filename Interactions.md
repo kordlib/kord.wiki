@@ -72,7 +72,7 @@ using the `on` function in Kord, you may listen to various events that give you 
 `GlobalChatInputInteractionCreateEvent` - occurred in Guilds
 `DMChatInputInteractionCreateEvent` - occurred in DMs (Direct Message)
 
-since our command is registered only on our guild, it's better to listen to the Global variant to have as much context as possible.
+since our command is registered only on our guild, it's better to listen to the Guild variant to have as much context as possible.
 ```kt
  kord.on<GuildChatInputCommandInteractionCreateEvent> {
             val response = interaction.deferPublicMessage()
@@ -92,11 +92,10 @@ there two types of defers:
 - Ephemeral: Visible only to the command user.
 
 ![](https://imgur.com/SJkTsOR.gif)
-below is an example with the same chat input with different differs:
 
-the `followup` function is used to send a message that followsup on the deferred interaction.
+* the `followup` function is used to send a message that followsup on the deferred interaction.
 
-Kord provides type-safe Maps that utilize the id as shown above in the example.
+* Kord provides type-safe Maps that utilize the id as shown above in the example.
 
 
 ## User Commands
