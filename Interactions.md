@@ -81,7 +81,7 @@ since our command is registered only on our guild, it's better to listen to the 
             response.followUp { content = "$first + $second = ${first + second}" }
         }
 ```
- please check [](# Acknowledging an Interaction)
+ please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction)
 * the `followup` function is used to send a message that follows-up on the deferred interaction.
 
 * Kord provides type-safe Maps that utilize the id as shown above in the example.
