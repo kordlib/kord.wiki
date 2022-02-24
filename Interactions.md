@@ -60,7 +60,7 @@ You may also give choices for a given command using the `choice` function in the
             }
         }
 ```
-
+if you have multiple commands that maybe categoried, make use of subCommand and group functions to create group and subCommands
 ### Listening
 
 Now that we have our command setup; we should listen to it to give it some functionality.
