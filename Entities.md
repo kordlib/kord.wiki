@@ -50,11 +50,11 @@ kord.on<MessageCreatEvent> {
 
 `getChannel` Will fetch you the entire message channel, and you better hope it's cached because otherwise you'll be spending some of your precious ratelimit tokens on trying to get that channel just to send a message.
 
-Luckily, `Message` knows the id of its parent channel and it can be sure that the parent channel is a message channel (how else did a message end up there). So Kord can provide you with a stateless version of that channel without risking any IO operations. These bahviors are provided as a property that match the naming of the full `get[Entity]` function. In this case, `message.getChannel()` also has a `message.channel`.
+Luckily, `Message` knows the id of its parent channel and it can be sure that the parent channel is a message channel (how else did a message end up there). So Kord can provide you with a stateless version of that channel without risking any IO operations. These behaviors are provided as a property that match the naming of the full `get[Entity]` function. In this case, `message.getChannel()` also has a `message.channel`.
 
 
 ```kotlin
-kord.on<MessageCreatEvent> {
+kord.on<MessageCreateEvent> {
     if(message.content == "!ping") return@on
 
     //get the behavior of a channel for free, happy!
