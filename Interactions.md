@@ -81,18 +81,8 @@ since our command is registered only on our guild, it's better to listen to the 
             response.followUp { content = "$first + $second = ${first + second}" }
         }
 ```
-before we do anything with our code, we must defer the interaction to tell Discord we are going to respond to this interaciton, else the interaction would fail (we have a window of 3 seconds at the time of writing these docs ).
-
-there two types of defers:
-- Public: Visible to everyone
-
-![](https://imgur.com/j1wjPA2.gif)
-
-- Ephemeral: Visible only to the command user.
-
-![](https://imgur.com/SJkTsOR.gif)
-
-* the `followup` function is used to send a message that followsup on the deferred interaction.
+ please check [](# Acknowledging an Interaction)
+* the `followup` function is used to send a message that follows-up on the deferred interaction.
 
 * Kord provides type-safe Maps that utilize the id as shown above in the example.
 
@@ -103,3 +93,22 @@ there two types of defers:
 ## Buttons
 ## Menus
 # Modals
+# Acknowledging an Interaction
+
+```kt
+ kord.on<InteractionCreateEvent> {
+            val response = interaction.deferPublicMessage()
+            //...
+
+        }
+```
+before we do anything with our code, we must defer the interaction to tell Discord we are going to respond to this interaciton, else the interaction would fail (we have a window of 3 seconds at the time of writing these docs ).
+
+there two types of defers:
+- Public: Visible to everyone
+
+![](https://imgur.com/j1wjPA2.gif)
+
+- Ephemeral: Visible only to the command user.
+
+![](https://imgur.com/SJkTsOR.gif)
