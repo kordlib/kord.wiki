@@ -11,7 +11,7 @@ are a replacement for the text-based commands we used in bots pre-V8; However, t
 ![](https://imgur.com/cc2efaO.png)
 ![](https://imgur.com/aC6uazj.png)
 
-## Registering 
+### Registering 
 
 To register a commmand, you may use `createGuildChatInputCommand` which registers a command only on a given guild (good for premium features)
 or `createGlobalChatInputCommand` to register a command on all guilds the bot have the `application.commands` scope on.
@@ -61,7 +61,7 @@ You may also give choices for a given command using the `choice` function in the
         }
 ```
 
-## Listening
+### Listening
 
 Now that we have our command setup; we should listen to it to give it some functionality.
 
@@ -81,12 +81,41 @@ since our command is registered only on our guild, it's better to listen to the 
             response.edit { content = "$first + $second = ${first + second}" }
         }
 ```
- please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction
+ please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction)
 * Kord provides type-safe Maps that utilize the id as shown above in the example.
 
 
-## User Commands
-## Message Commands
+## User and Message Commands
+
+User and Message commands are application commands that appear on the context menu (right click or tap) of users/messages. They're a great way to surface quick actions for your app that target users/messages. They don't take any arguments, and will return the user/message on whom you clicked or tapped in the interaction response.
+
+![](https://imgur.com/jGzPZ7A.gif)
+
+### Registering
+
+Registering a User/Message command is quite straight forward like Chat Input, it has guild and global scoped registration
+
+```kt
+kord.createGuildUserCommand(guildId, "show id")
+kord.createGuildMessageCommand(guildId, "show id")
+```       
+
+### Listening 
+
+Listening to a User/Message command is quite straight forward as well
+```kt
+
+kord.on<GuildUserCommandInteractionCreateEvent> {
+            val response = interaction.deferPublicMessage()
+            val user = interaction.target
+            response.edit { content = "${user.id}" }
+        }
+kord.on<GuildMessageCommandInteractionCreateEvent> {
+            val response = interaction.deferPublicMessage()
+            val message = interaction.target
+            response.edit { content = "${message.id}" }
+        }
+```
 # Components
 ## Buttons
 ## Menus
