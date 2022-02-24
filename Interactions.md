@@ -62,6 +62,43 @@ You may also give choices for a given command using the `choice` function in the
         }
 ```
 
+## Listening
+
+Now that we have our command setup; we should listen to it to give it some functionality.
+
+using the `on` function in Kord, you may listen to various events that give you different contexts:
+
+`ChatInputInteractionCreateEvent` - occurred in either a DM or a Guild
+`GlobalChatInputInteractionCreateEvent` - occurred in Guilds
+`DMChatInputInteractionCreateEvent` - occurred in DMs (Direct Message)
+
+since our command is registered only on our guild, it's better to listen to the Global variant to have as much context as possible.
+```kt
+ kord.on<GuildChatInputCommandInteractionCreateEvent> {
+            val response = interaction.deferPublicMessage()
+            val command = interaction.command
+            val first = command.integers["first_number"]!!
+            val second = command.integers["second_number"]!!
+            response.followUp { content = "$first + $second = ${first + second}" }
+        }
+```
+before we do anything with our code, we must defer the interaction to tell Discord we are going to respond to this interaciton, else the interaction would fail (we have a window of 3 seconds at the time of writing these docs ).
+
+there two types of defers:
+- Public: Visible to everyone
+
+![](https://imgur.com/j1wjPA2.gif)
+
+- Ephemeral: Visible only to the command user.
+
+![](https://imgur.com/SJkTsOR.gif)
+below is an example with the same chat input with different differs:
+
+the `followup` function is used to send a message that followsup on the deferred interaction.
+
+Kord provides type-safe Maps that utilize the id as shown above in the example.
+
+
 ## User Commands
 ## Message Commands
 # Components
