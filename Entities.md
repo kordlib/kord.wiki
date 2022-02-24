@@ -31,7 +31,7 @@ Seeing as there is only one place to do one thing, you might find yourself getti
 A frequent example would be the `MessageChannelBehavior`, which provides the actions of a message channel without the state.
 Imagine you're listening to a `!ping` message:
 ```kotlin
-kord.on<MessageCreatEvent> {
+kord.on<MessageCreateEvent> {
     if(message.content == "!ping") return@on
 
     TODO("respond")
