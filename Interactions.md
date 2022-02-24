@@ -68,9 +68,9 @@ Now that we have our command setup; we should listen to it to give it some funct
 
 using the `on` function in Kord, you may listen to various events that give you different contexts:
 
-`ChatInputInteractionCreateEvent` - occurred in either a DM or a Guild
-`GlobalChatInputInteractionCreateEvent` - occurred in Guilds
-`DMChatInputInteractionCreateEvent` - occurred in DMs (Direct Message)
+* `ChatInputInteractionCreateEvent` - occurred in either a DM or a Guild
+* `GlobalChatInputInteractionCreateEvent` - occurred in Guilds
+* `DMChatInputInteractionCreateEvent` - occurred in DMs (Direct Message)
 
 since our command is registered only on our guild, it's better to listen to the Guild variant to have as much context as possible.
 ```kt
