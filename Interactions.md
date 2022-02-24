@@ -78,12 +78,10 @@ since our command is registered only on our guild, it's better to listen to the 
             val command = interaction.command
             val first = command.integers["first_number"]!! // it's required so it's never null
             val second = command.integers["second_number"]!! 
-            response.followUp { content = "$first + $second = ${first + second}" }
+            response.edit { content = "$first + $second = ${first + second}" }
         }
 ```
- please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction)
-* the `followup` function is used to send a message that follows-up on the deferred interaction.
-
+ please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction
 * Kord provides type-safe Maps that utilize the id as shown above in the example.
 
 
