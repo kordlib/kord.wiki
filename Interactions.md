@@ -46,7 +46,6 @@ You may also give choices for a given command using the `choice` function in the
             "sum",
             "A slash command that sums two numbers"
         ) {
-            this.
             int("first_number", "The first operand") {
                 required = true
                 for(i in 0L..9L) {
@@ -77,8 +76,8 @@ since our command is registered only on our guild, it's better to listen to the 
  kord.on<GuildChatInputCommandInteractionCreateEvent> {
             val response = interaction.deferPublicMessage()
             val command = interaction.command
-            val first = command.integers["first_number"]!!
-            val second = command.integers["second_number"]!!
+            val first = command.integers["first_number"]!! // it's required so it's never null
+            val second = command.integers["second_number"]!! 
             response.followUp { content = "$first + $second = ${first + second}" }
         }
 ```
