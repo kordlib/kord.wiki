@@ -19,11 +19,11 @@ Congrats, you now have a bot! A whole bunch of toggle buttons and checkboxes hav
 6. If you want your bot to be able to read the content of messages (like "!ping" in the example below) you have to enable the 'Message Content Intent' toggle.  
 ![Activate the Message Content Intent toggle](https://user-images.githubusercontent.com/47486203/159085685-1ffbafbe-a353-4e47-b4cb-4649c7ff1720.png)
 
-7. Next up, we'll have our bot join one of our servers. Go to the 'OAuith2' tab  
-![Again, don't buy the developer license!](https://user-images.githubusercontent.com/18498008/85200021-51102b80-b2f4-11ea-93dc-effdc0ebcbf3.png)
+7. Next up, we'll have our bot join one of our servers. Go to the 'OAuth2' > 'URL Generator' tab  
+!['OAuth2' > 'Generator'](https://user-images.githubusercontent.com/47486203/159086531-54b836f0-949c-4994-8afa-8aadeb3bf6ca.png)
 
-8. And scroll down to the 'scopes' section. Toggle the 'bot' scope and 'copy' the url at that appeared at the bottom of the section.  
-![No witty text for you](https://user-images.githubusercontent.com/18498008/85200071-a8ae9700-b2f4-11ea-814f-49284b8ded67.png)
+8. Toggle the 'bot' scope, choose the permissions for your bot and 'copy' the url that appeared at the bottom of the page.  
+![No witty text for you](https://user-images.githubusercontent.com/47486203/159086925-33119755-c1d2-4e37-b631-cb9fbd369aa9.png)
 
 9. Paste the url in your browser and select a server for your bot  
 ![At this point I just want a reason to use my screenshot tool](https://user-images.githubusercontent.com/18498008/85200162-4bffac00-b2f5-11ea-972b-2b63bdd61b81.png)
