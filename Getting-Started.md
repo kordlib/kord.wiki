@@ -2,28 +2,30 @@
 
 1. Go to https://discord.com/developers/applications
 
-2. Click 'New Application'
+2. Click 'New Application'  
 ![application page](https://user-images.githubusercontent.com/18498008/85198868-fb378580-b2eb-11ea-8cce-99e70fa93690.png)
 
-3. Much like a user, your bot will need a username, click 'Create' when you're done
+3. Much like a user, your bot will need a username, click 'Create' when you're done  
 ![name it something fancy](https://user-images.githubusercontent.com/18498008/85199006-c841c180-b2ec-11ea-8d26-286189b95c28.png)
 
-4. You'll be brought to your application's page. Next, we'll turn our application into a bot. For this, you have to click 'Bot' in the sidebar menu on the left.
+4. You'll be brought to your application's page. Next, we'll turn our application into a bot. For this, you have to click 'Bot' in the sidebar menu on the left.  
 ![don't buy the developer license!](https://user-images.githubusercontent.com/18498008/85199060-16ef5b80-b2ed-11ea-8180-24bd3a569d1f.png)
 
-5. Click 'Add bot', read the warning and accept.
+5. Click 'Add bot', read the warning and accept.  
 ![it's like the only button](https://user-images.githubusercontent.com/18498008/85199729-1c02d980-b2f2-11ea-979e-eac4dc7fafbe.png)
 
-Congrats, you now have a bot! A whole bunch of toggle buttons and checkboxes have appeared. Read each one, if you don't understand what they mean it's best to leave them on their default state. If you want your bot to be able to read the content of messages (like "!ping" in the example below) you have to enable the 'Message Content Intent' toggle.
+Congrats, you now have a bot! A whole bunch of toggle buttons and checkboxes have appeared. Read each one, if you don't understand what they mean it's best to leave them on their default state.
+
+6. If you want your bot to be able to read the content of messages (like "!ping" in the example below) you have to enable the 'Message Content Intent' toggle.  
 ![Activate the Message Content Intent toggle](https://user-images.githubusercontent.com/47486203/159085685-1ffbafbe-a353-4e47-b4cb-4649c7ff1720.png)
 
-6. Next up, we'll have our bot join one of our servers. Go to the 'OAuith2' tab
+7. Next up, we'll have our bot join one of our servers. Go to the 'OAuith2' tab  
 ![Again, don't buy the developer license!](https://user-images.githubusercontent.com/18498008/85200021-51102b80-b2f4-11ea-93dc-effdc0ebcbf3.png)
 
-7. And scroll down to the 'scopes' section. Toggle the 'bot' scope and 'copy' the url at that appeared at the bottom of the section.
+8. And scroll down to the 'scopes' section. Toggle the 'bot' scope and 'copy' the url at that appeared at the bottom of the section.  
 ![No witty text for you](https://user-images.githubusercontent.com/18498008/85200071-a8ae9700-b2f4-11ea-814f-49284b8ded67.png)
 
-8. Paste the url in your browser and select a server for your bot
+9. Paste the url in your browser and select a server for your bot  
 ![At this point I just want a reason to use my screenshot tool](https://user-images.githubusercontent.com/18498008/85200162-4bffac00-b2f5-11ea-972b-2b63bdd61b81.png)
 
 That's it! You have created a bot and put it in your discord server.    
