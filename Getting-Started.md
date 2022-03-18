@@ -73,19 +73,23 @@ Since our requirements are pretty simple, we'll use the latter. We'll want to li
 suspend fun main() {
     val kord = Kord("your bot token")
 
-    kord.on<MessageCreateEvent> {//runs every time a message is created that our bot can read
+    kord.on<MessageCreateEvent> { // runs every time a message is created that our bot can read
 
-        //ignore other bots, even ourselves. We only serve humans here!
+        // ignore other bots, even ourselves. We only serve humans here!
         if(message.author?.isBot != false) return@on
 
-        //check if our command is being invoked
+        // check if our command is being invoked
         if(message.content != "!ping") return@on
 
-        //all clear, give them the pong!
+        // all clear, give them the pong!
         message.channel.createMessage("pong!")
     }
 
-    kord.login()
+    kord.login {
+        // we need to specify this to receive the content of messages
+        @OptIn(PrivilegedIntent::class)
+        intents += Intent.MessageContent
+    }
 }
 ```
 
