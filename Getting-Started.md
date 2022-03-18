@@ -14,7 +14,8 @@
 5. Click 'Add bot', read the warning and accept.
 ![it's like the only button](https://user-images.githubusercontent.com/18498008/85199729-1c02d980-b2f2-11ea-979e-eac4dc7fafbe.png)
 
-Congrats, you now have a bot! A whole bunch of toggle buttons and checkboxes have appeared. Read each one, if you don't understand what they mean it's best to leave them on their default state.
+Congrats, you now have a bot! A whole bunch of toggle buttons and checkboxes have appeared. Read each one, if you don't understand what they mean it's best to leave them on their default state. If you want your bot to be able to read the content of messages (like "!ping" in the example below) you have to enable the 'Message Content Intent' toggle.
+![Activate the Message Content Intent toggle](https://user-images.githubusercontent.com/47486203/159085685-1ffbafbe-a353-4e47-b4cb-4649c7ff1720.png)
 
 6. Next up, we'll have our bot join one of our servers. Go to the 'OAuith2' tab
 ![Again, don't buy the developer license!](https://user-images.githubusercontent.com/18498008/85200021-51102b80-b2f4-11ea-93dc-effdc0ebcbf3.png)
