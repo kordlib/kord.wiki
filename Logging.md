@@ -1,27 +1,29 @@
 Kord uses [SLF4J](http://www.slf4j.org/) as its logging framework, which requires an implementation supplied by the user to work. If you get the following warning in your console, you don't have an implementation in your runtime.
 
 ```
-SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: No SLF4J providers were found.
 SLF4J: Defaulting to no-operation (NOP) logger implementation
-SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
 ```
 
 ## Adding an implementation
 
 There are many implementations of SLF4J, in an effort to keep this straightforward we'll recommend `slf4j-simple` to get logging working:
 
+[![slf4j-simple version](https://img.shields.io/maven-central/v/org.slf4j/slf4j-simple.svg?label=slf4j-simple&style=for-the-badge)](https://www.slf4j.org/download.html)
+
 ```kotlin
 repository {
     mavenCentral()
 }
 dependencies {
-    implementation("org.slf4j:slf4j-simple:1.7.30")
+    implementation("org.slf4j:slf4j-simple:${version}")
 }
 ```
 
 ## Providing a configuration
 
-Next, under your `main` directory, create a directory `resources` with the file `simpleLogger.propperties`. The following is a [template from slf4j-simple](https://github.com/qos-ch/slf4j/blob/master/slf4j-simple/src/test/resources/simplelogger.properties) with all supported properties commented, remove the `#` prefix to uncomment a line:
+Next, under your `main` directory, create a directory `resources` with the file `simplelogger.propperties`. The following is a [template from slf4j-simple](https://github.com/qos-ch/slf4j/blob/master/slf4j-simple/src/test/resources/simplelogger.properties) with all supported properties commented, remove the `#` prefix to uncomment a line:
 
 ```properties
 # SLF4J's SimpleLogger configuration file
