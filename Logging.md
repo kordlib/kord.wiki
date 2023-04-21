@@ -23,7 +23,7 @@ dependencies {
 
 ## Providing a configuration
 
-Next, under your `main` directory, create a directory `resources` with the file `simplelogger.propperties`. The following is a [template from slf4j-simple](https://github.com/qos-ch/slf4j/blob/master/slf4j-simple/src/test/resources/simplelogger.properties) with all supported properties commented, remove the `#` prefix to uncomment a line:
+Next, under your `main` directory, create a directory `resources` with the file `simplelogger.properties`. The following is a [template from slf4j-simple](https://github.com/qos-ch/slf4j/blob/master/slf4j-simple/src/test/resources/simplelogger.properties) with all supported properties commented, remove the `#` prefix to uncomment a line:
 
 ```properties
 # SLF4J's SimpleLogger configuration file
