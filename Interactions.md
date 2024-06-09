@@ -11,28 +11,27 @@ are a replacement for the text-based commands we used in bots pre-V8; However, t
 ![](https://imgur.com/cc2efaO.png)
 ![](https://imgur.com/aC6uazj.png)
 
-### Registering 
+### Registering
 
-To register a commmand, you may use `createGuildChatInputCommand` which registers a command only on a given guild (good for premium features)
+To register a command, you may use `createGuildChatInputCommand` which registers a command only on a given guild (good for premium features)
 or `createGlobalChatInputCommand` to register a command on all guilds the bot have the `application.commands` scope on.
 
 **Code**
 
 ```kt
-  val kord = Kord(System.getenv("TOKEN"))
-        kord.createGuildChatInputCommand(
-            Snowflake(556525343595298817),
-            "sum",
-            "A slash command that sums two numbers"
-        ) {
-            int("first_number", "The first operand") {
-                required = true
-            }
-            int("second_number", "The second operand") {
-                required = true
-            }
-        }
+val kord = Kord(System.getenv("TOKEN"))
+kord.createGuildChatInputCommand(
+    Snowflake(556525343595298817),
+    "sum",
+    "A slash command that sums two numbers"
+) {
+    integer("first_number", "The first operand") {
+        required = true
     }
+    integer("second_number", "The second operand") {
+        required = true
+    }
+}
 ```
 You may also give choices for a given command using the `choice` function in the DSL Builder which is a set of white listed values for a given arguement.
 
@@ -40,25 +39,25 @@ You may also give choices for a given command using the `choice` function in the
 
 **Code**
 ```kt
-        val kord = Kord(System.getenv("TOKEN"))
-        kord.createGuildChatInputCommand(
-            Snowflake(556525343595298817),
-            "sum",
-            "A slash command that sums two numbers"
-        ) {
-            int("first_number", "The first operand") {
-                required = true
-                for(i in 0L..9L) {
-                    choice("$i", i)
-                }
-            }
-            int("second_number", "The second operand") {
-                required = true
-                for(i in 0L..9L) {
-                    choice("$i", i)
-                }
-            }
+val kord = Kord(System.getenv("TOKEN"))
+kord.createGuildChatInputCommand(
+    Snowflake(556525343595298817),
+    "sum",
+    "A slash command that sums two numbers"
+) {
+    integer("first_number", "The first operand") {
+        required = true
+        for(i in 0L..9L) {
+            choice("$i", i)
         }
+    }
+    integer("second_number", "The second operand") {
+        required = true
+        for(i in 0L..9L) {
+            choice("$i", i)
+        }
+    }
+}
 ```
 if you have multiple commands that maybe categoried, make use of subCommand and group functions to create group and subCommands
 ### Listening
@@ -74,12 +73,12 @@ using the `on` function in Kord, you may listen to various events that give you 
 since our command is registered only on our guild, it's better to listen to the Guild variant to have as much context as possible.
 ```kt
  kord.on<GuildChatInputCommandInteractionCreateEvent> {
-            val response = interaction.deferPublicMessage()
-            val command = interaction.command
-            val first = command.integers["first_number"]!! // it's required so it's never null
-            val second = command.integers["second_number"]!! 
-            response.edit { content = "$first + $second = ${first + second}" }
-        }
+    val response = interaction.deferPublicResponse()
+    val command = interaction.command
+    val first = command.integers["first_number"]!! // it's required so it's never null
+    val second = command.integers["second_number"]!! 
+    response.edit.respond { content = "$first + $second = ${first + second}" }
+}
 ```
  please check [Acknowledging An Interaction](https://github.com/kordlib/kord/wiki/Interactions#acknowledging-an-interaction)
 * Kord provides type-safe Maps that utilize the id as shown above in the example.
@@ -100,21 +99,21 @@ kord.createGuildUserCommand(guildId, "show id")
 kord.createGuildMessageCommand(guildId, "show id")
 ```       
 
-### Listening 
+### Listening
 
 Listening to a User/Message command is quite straight forward as well
 ```kt
 
 kord.on<GuildUserCommandInteractionCreateEvent> {
-            val response = interaction.deferPublicMessage()
-            val user = interaction.target
-            response.edit { content = "${user.id}" }
-        }
+    val response = interaction.deferPublicResponse()
+    val user = interaction.target
+    response.edit.respond { content = "${user.id}" }
+}
 kord.on<GuildMessageCommandInteractionCreateEvent> {
-            val response = interaction.deferPublicMessage()
-            val message = interaction.target
-            response.edit { content = "${message.id}" }
-        }
+    val response = interaction.deferPublicResponse()
+    val message = interaction.target
+    response.edit.respond { content = "${message.id}" }
+}
 ```
 # Components
 ## Buttons
@@ -124,10 +123,10 @@ kord.on<GuildMessageCommandInteractionCreateEvent> {
 
 ```kt
  kord.on<InteractionCreateEvent> {
-            val response = interaction.deferPublicMessage()
-            //...
+    val response = interaction.deferPublicResponse()
+    //...
 
-        }
+}
 ```
 before we do anything with our code, we must defer the interaction to tell Discord we are going to respond to this interaciton, else the interaction would fail (we have a window of 3 seconds at the time of writing these docs ).
 
